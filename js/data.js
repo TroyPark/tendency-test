@@ -5,14 +5,14 @@
 window.BL = window.BL || {};
 
 BL.IMAGES = [
-  'https://www.genspark.ai/api/files/s/3o87aWJb?cache_control=3600',  // S1 기차역
-  'https://www.genspark.ai/api/files/s/WCFg293K?cache_control=3600',  // S2 갈림길
-  'https://www.genspark.ai/api/files/s/bcJU4Iq5?cache_control=3600',  // S3 버스놓침
-  'https://www.genspark.ai/api/files/s/0Xw0WE2Y?cache_control=3600',  // S4 관광안내소
-  'https://www.genspark.ai/api/files/s/xOzahbtp?cache_control=3600',  // S5 시장거리
-  'https://www.genspark.ai/api/files/s/gX1WIk0L?cache_control=3600',  // S6 골목길 잃음
-  'https://www.genspark.ai/api/files/s/DnajCwGD?cache_control=3600',  // S7 지하철역
-  'https://www.genspark.ai/api/files/s/RLWj44yo?cache_control=3600',  // S8 호텔도착
+  'images/step1_station.jpg',    // S1 기차역
+  'images/step2_crossroad.jpg',  // S2 갈림길
+  'images/step3_busstop.jpg',    // S3 버스놓침
+  'images/step4_infoCenter.jpg', // S4 관광안내소
+  'images/step5_market.jpg',     // S5 시장거리
+  'images/step6_alley.jpg',      // S6 골목길 잃음
+  'images/step7_subway.jpg',     // S7 지하철역
+  'images/step8_hotel.jpg',      // S8 호텔도착
 ];
 
 BL.STEPS = [
