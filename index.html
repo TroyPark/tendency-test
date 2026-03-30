@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BehaviorLens™ — 행동기반 성향 진단</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-mark">BL</span>
+      <span class="logo-text">BehaviorLens<sup>™</sup></span>
+    </div>
+    <nav class="header-nav">
+      <a href="#" class="nav-link">Platform</a>
+      <a href="#" class="nav-link">Solutions</a>
+      <a href="#" class="nav-link">Research</a>
+    </nav>
+    <div class="header-cta">
+      <button class="btn-ghost-header">로그인</button>
+      <button class="btn-primary-header" id="headerStartBtn">데모 시작</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== LANDING ===== -->
+<section id="screenLanding" class="page-screen">
+  <div class="landing-container">
+    <div class="landing-left">
+      <span class="badge-pill">Behavior Intelligence Platform</span>
+      <h1 class="hero-title">행동이<br/><span class="gradient-text">진짜 답</span>을 말한다</h1>
+      <p class="hero-sub">설문지가 아닌 실제 문제 해결 과정에서<br/>당신의 성향을 정확하게 읽어냅니다.</p>
+      <div class="hero-actions">
+        <button class="btn-hero" id="landingStartBtn">지금 체험하기 →</button>
+        <span class="hero-note">약 10분 · 8개 시나리오 · 7축 분석</span>
+      </div>
+      <div class="landing-stats">
+        <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">측정 축</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">시나리오</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><span class="stat-num">40+</span><span class="stat-label">행동 신호</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">결과 유형</span></div>
+      </div>
+    </div>
+    <div class="landing-right">
+      <div class="mock-dashboard" id="mockDashboard">
+        <div class="mock-bar">
+          <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+          <span class="mock-bar-title">BehaviorLens Analytics</span>
+        </div>
+        <div class="mock-content">
+          <canvas id="landingRadar" width="200" height="200"></canvas>
+          <div class="mock-metrics">
+            <div class="mock-metric"><span class="mm-label">First Response</span><span class="mm-val cobalt">2.8s</span></div>
+            <div class="mock-metric"><span class="mm-label">Visual Pref.</span><span class="mm-val violet">82%</span></div>
+            <div class="mock-metric"><span class="mm-label">Social Reliance</span><span class="mm-val teal">31%</span></div>
+            <div class="mock-metric"><span class="mm-label">Plan Index</span><span class="mm-val cobalt">Adaptive</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card f1"><span>🧠</span><div><b>직관형 전략가</b><small>분석 완료</small></div></div>
+      <div class="float-card f2"><span>📊</span><div><b>8단계 기록</b><small>타임라인 생성됨</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GAME SCREEN ===== -->
+<section id="screenGame" class="page-screen hidden">
+
+  <!-- TOP HUD -->
+  <div class="game-topbar">
+    <div class="gtb-left">
+      <span class="gtb-label">SCENARIO 01</span>
+      <span class="gtb-title" id="gtbTitle">Urban Navigation</span>
+    </div>
+    <div class="gtb-center" id="stepDotsWrap"></div>
+    <div class="gtb-right">
+      <div class="gtb-timer"><span>⏱</span><span id="timerVal">00:00</span></div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN SCENE -->
+  <div class="scene-fullscreen" id="sceneFullscreen">
+
+    <!-- BG Image -->
+    <img class="scene-img" id="sceneImg" src="" alt=""/>
+    <div class="scene-gradient-overlay"></div>
+
+    <!-- TOP LEFT: mission context -->
+    <div class="scene-mission-badge" id="sceneMission">
+      <span class="smb-icon" id="smbIcon">🚉</span>
+      <div class="smb-text">
+        <span class="smb-step" id="smbStep">STEP 1 / 8</span>
+        <span class="smb-title" id="smbTitle">기차역 도착</span>
+      </div>
+    </div>
+
+    <!-- TOP RIGHT: deadline -->
+    <div class="scene-deadline" id="sceneDeadline">
+      <span class="deadline-pulse"></span>
+      <span id="deadlineLabel">체크인 마감 18분 전</span>
+    </div>
+
+    <!-- CENTER: situation text -->
+    <div class="scene-situation" id="sceneSituation">
+      <div class="sit-tag" id="sitTag">Initial Observation</div>
+      <p class="sit-text" id="sitText">낯선 도시의 기차역에 막 도착했다...</p>
+    </div>
+
+    <!-- FLOATING CHOICE BUTTONS (positioned on image) -->
+    <div class="floating-choices" id="floatingChoices"></div>
+
+    <!-- BOTTOM RIGHT: live analysis mini panel -->
+    <div class="live-panel" id="livePanel">
+      <div class="lp-title"><span class="lp-dot"></span>Live Tracking</div>
+      <div class="lp-row"><span>Response</span><span class="lp-val" id="lpResponse">—</span></div>
+      <div class="lp-row"><span>Exploration</span><div class="lp-bar-w"><div class="lp-bar" id="lpExplore" style="width:0%"></div></div></div>
+      <div class="lp-row"><span>Social</span><div class="lp-bar-w"><div class="lp-bar blue" id="lpSocial" style="width:0%"></div></div></div>
+      <div class="lp-row"><span>Planning</span><span class="lp-val" id="lpPlan">—</span></div>
+    </div>
+
+    <!-- BOTTOM LEFT: behavior log -->
+    <div class="log-panel" id="logPanel">
+      <div class="log-header">Behavior Log</div>
+      <div class="log-list" id="logList"></div>
+    </div>
+
+    <!-- HINT BUTTON -->
+    <button class="hint-fab" id="hintFab">💡 <span id="hintLeft">2</span></button>
+
+  </div>
+
+  <!-- HINT OVERLAY -->
+  <div class="hint-overlay hidden" id="hintOverlay">
+    <div class="hint-box">
+      <button class="hint-x" id="hintX">✕</button>
+      <div id="hintBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOADING ===== -->
+<section id="screenLoading" class="page-screen hidden">
+  <div class="loading-center">
+    <div class="loading-ring"></div>
+    <h2 class="loading-h">행동 패턴 분석 중</h2>
+    <p class="loading-p">40개 신호를 처리하고 있습니다...</p>
+    <div class="loading-steps">
+      <div class="lstep" id="ls1">⚡ 반응 시간 계산</div>
+      <div class="lstep" id="ls2">🔍 탐색 방식 분류</div>
+      <div class="lstep" id="ls3">🤝 사회적 의존도 측정</div>
+      <div class="lstep" id="ls4">🗺️ 계획성 지수 산출</div>
+      <div class="lstep" id="ls5">📊 성향 프로파일 생성</div>
+    </div>
+    <div class="loading-prog"><div class="loading-fill" id="loadFill"></div></div>
+  </div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section id="screenResult" class="page-screen hidden">
+  <div class="result-scroll">
+    <div class="result-hero">
+      <div class="result-badge" id="resultBadge">직관형 전략가</div>
+      <h2 class="result-h" id="resultH">당신의 학습 성향</h2>
+      <p class="result-sub" id="resultSub">행동 기반 분석 완료</p>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-card radar-card">
+        <div class="rc-label">7축 행동 프로파일</div>
+        <canvas id="resultRadar" width="280" height="280"></canvas>
+      </div>
+      <div class="result-insights">
+        <div class="insight primary"><div class="ins-tag">핵심 성향</div><p id="ins1"></p></div>
+        <div class="insight"><div class="ins-tag">탐색 방식</div><p id="ins2"></p></div>
+        <div class="insight"><div class="ins-tag">의사결정 스타일</div><p id="ins3"></p></div>
+      </div>
+    </div>
+
+    <div class="result-card mt24">
+      <div class="rc-label">행동 타임라인</div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+
+    <div class="result-card mt24">
+      <div class="rc-label">7축 상세 측정</div>
+      <div class="axis-list" id="axisList"></div>
+    </div>
+
+    <div class="result-card mt24">
+      <div class="rc-label">개인화 추천</div>
+      <div class="reco-grid" id="recoGrid"></div>
+    </div>
+
+    <div class="result-cta">
+      <button class="btn-retry" id="retryBtn">↩ 다시 체험하기</button>
+      <button class="btn-copy" id="copyBtn">📋 리포트 복사</button>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
